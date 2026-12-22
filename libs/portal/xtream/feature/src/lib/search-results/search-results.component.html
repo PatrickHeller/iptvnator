@@ -59,14 +59,13 @@
         @if (isGlobalSearch) {
             <div class="global-search-subheader">
                 <label class="global-search-input">
-                    <span class="visually-hidden">{{ 'PORTALS.SEARCH_VIEW.SEARCH' | translate }}</span>
                     <input
                         type="search"
                         autocomplete="off"
                         [ngModel]="searchTerm()"
                         (ngModelChange)="xtreamStore.setSearchTerm($event)"
-                        [placeholder]="'PORTALS.SEARCH_VIEW.SEARCH' | translate"
-                        aria-label="Suche"
+                        placeholder="Inhalte suchen …"
+                        aria-label="Inhalte suchen"
                         data-test-id="global-search-input"
                     />
                 </label>
