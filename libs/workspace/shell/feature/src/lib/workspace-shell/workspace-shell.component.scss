@@ -219,8 +219,11 @@ app-workspace-shell-context-sidebar {
 
 @include bp.width-below(phone) {
     .workspace-shell {
+        // The horizontal rail is the only phone navigation row. Source
+        // selection/search/add live under Settings, so the secondary header
+        // row is removed entirely on phones.
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto 56px minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr) auto;
     }
 
     app-workspace-shell-rail {
@@ -228,16 +231,13 @@ app-workspace-shell-context-sidebar {
         grid-row: 1;
     }
 
-    // Below the rail's row, the header never meets the traffic lights.
     app-workspace-shell-header {
-        grid-column: 1;
-        grid-row: 2;
-        --workspace-header-lights-inset: 0px;
+        display: none;
     }
 
     .workspace-body {
         grid-column: 1;
-        grid-row: 3;
+        grid-row: 2;
         // Side by side there is no room for both: a 300px context panel on a
         // 375px screen leaves the content unusable. The context sidebar
         // becomes a position: fixed off-canvas drawer (its own stylesheet),
@@ -266,6 +266,6 @@ app-workspace-shell-context-sidebar {
 
     .workspace-now-playing {
         grid-column: 1;
-        grid-row: 4;
+        grid-row: 3;
     }
 }
