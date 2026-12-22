@@ -61,6 +61,16 @@
                 />
             } @else {
                 @switch (activeSection()) {
+                    @case ('sources') {
+                        <section class="settings-section">
+                            <h2>{{ 'SOURCE_SYNC.TITLE' | translate }}</h2>
+                            <p class="settings-section__desc">{{ 'WORKSPACE.SHELL.RAIL_SOURCES' | translate }}</p>
+                            <button mat-flat-button type="button" data-test-id="settings-open-sources" (click)="openSources()">
+                                <mat-icon>library_books</mat-icon>
+                                {{ 'SOURCE_SYNC.TITLE' | translate }}
+                            </button>
+                        </section>
+                    }
                     @case ('appearance') {
                         <app-settings-appearance-section
                             [form]="settingsForm"
