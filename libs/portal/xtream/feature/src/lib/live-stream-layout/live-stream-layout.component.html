@@ -304,6 +304,17 @@
                             }}
                         </div>
                     </div>
+                    <button
+                        mat-icon-button
+                        type="button"
+                        class="mobile-category-management"
+                        data-test-id="live-category-management-root"
+                        [attr.aria-label]="'DIALOGS.XTREAM_CATEGORIES' | translate"
+                        [matTooltip]="'DIALOGS.XTREAM_CATEGORIES' | translate"
+                        (click)="openLiveCategoryManagement()"
+                    >
+                        <mat-icon>filter_list</mat-icon>
+                    </button>
                 </div>
                 <app-grid-list
                     class="live-all-items-grid app-scrollbar"
