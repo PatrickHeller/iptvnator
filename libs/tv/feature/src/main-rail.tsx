@@ -45,7 +45,7 @@ export function MainRail({
             class={opened ? 'rail-open' : undefined}
         >
             <div class="wordmark">
-                ip<span>tv</span>
+                PHC<span>-TV</span>
             </div>
             <nav aria-label="Main navigation">
                 {mainNavigation.map(([view, label]) => (
