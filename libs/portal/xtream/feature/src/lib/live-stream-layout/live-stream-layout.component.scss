@@ -10,6 +10,10 @@
 
 // ─── Sidebar-header overrides ──────────────────────────────────────────────
 // Base .sidebar-header styles come from portal-sidebar
+.mobile-category-management {
+    display: none;
+}
+
 .sidebar-header button {
     @include mat.form-field-density(-5);
 }
@@ -151,6 +155,10 @@ app-grid-list.live-all-items-grid {
 // paginator's intrinsic width alone exceeds a phone, which crushed the count
 // to zero width and left the two drawn on top of each other.
 @include bp.width-below(phone) {
+    .mobile-category-management {
+        display: inline-flex;
+    }
+
     .category-content-header {
         padding-inline: var(--app-space-3);
     }
