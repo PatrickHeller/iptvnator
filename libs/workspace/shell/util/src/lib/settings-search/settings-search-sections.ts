@@ -24,6 +24,12 @@ export const SETTINGS_NAV_GROUPS: readonly {
 export const SETTINGS_SECTION_DEFINITIONS: readonly SettingsSectionDefinition[] =
     [
         {
+            id: 'sources',
+            navLabelKey: 'SOURCE_SYNC.TITLE',
+            icon: 'library_books',
+            group: 'library',
+        },
+        {
             id: 'general',
             navLabelKey: 'SETTINGS.NAV_GENERAL',
             icon: 'tune',
