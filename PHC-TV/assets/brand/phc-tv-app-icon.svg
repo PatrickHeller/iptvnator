@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">PHC-TV app icon</title>
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#102D49"/><stop offset="1" stop-color="#03101D"/></linearGradient><linearGradient id="wave" x2="1" y2="0"><stop stop-color="#00D6D0"/><stop offset="1" stop-color="#48B8E8"/></linearGradient></defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M219 113 L177 70 M293 113 L335 70" stroke="#00D6D0" stroke-width="20"/>
+    <rect x="104" y="120" width="304" height="220" rx="54" stroke="#EAFBFF" stroke-width="23"/>
+    <path d="M228 180 L228 280 Q228 296 243 287 L322 244 Q340 234 322 224 L243 178 Q228 169 228 180Z" fill="#F7FCFF" stroke="none"/>
+    <path d="M82 371 Q166 324 250 371 T418 371" stroke="url(#wave)" stroke-width="23"/>
+    <path d="M104 414 Q180 372 256 414 T408 414" stroke="url(#wave)" stroke-width="16" opacity=".72"/>
+  </g>
+</svg>
