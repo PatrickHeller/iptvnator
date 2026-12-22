@@ -19,7 +19,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 final class HostedAccessOAuth {
-    static final String SCHEME = "org.tvshell.iptvnator";
+    static final String SCHEME = "phctv";
     static final String CALLBACK = SCHEME + "://oauth/callback";
     static final String PENDING_KEY = "pending-cloudflare-sign-in";
     private static final long MAX_WAIT_MS = 10 * 60 * 1000L;
@@ -61,7 +61,7 @@ final class HostedAccessOAuth {
         tokenEndpoint = endpoint(origin, issuer, metadata.getString("token_endpoint"));
         String registration = endpoint(origin, issuer, metadata.getString("registration_endpoint"));
         resource = origin;
-        JSONObject definition = new JSONObject().put("client_name", "IPTVnator for Android")
+        JSONObject definition = new JSONObject().put("client_name", "PHC-TV for Android")
             .put("client_uri", "https://github.com/4gray/iptvnator")
             .put("redirect_uris", new JSONArray().put(CALLBACK))
             .put("grant_types", new JSONArray().put("authorization_code").put("refresh_token"))
