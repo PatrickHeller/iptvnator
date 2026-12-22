@@ -409,6 +409,10 @@ export class SettingsComponent
         });
     }
 
+    openSources(): void {
+        void this.router.navigate(['/workspace/sources']);
+    }
+
     /** Picks a recording folder in the desktop shell and stages it in the form */
     async selectRecordingFolder(): Promise<void> {
         const folder = await this.embeddedMpv.selectRecordingFolder();
