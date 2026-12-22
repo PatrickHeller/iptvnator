@@ -21,6 +21,30 @@
     gap: 0.25rem 0.5rem;
 }
 
+// Search field lives on the page on phones because the global header is hidden.
+.global-search-input {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+
+    input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.65rem 0.9rem;
+        border: 1px solid var(--mat-sys-outline-variant);
+        border-radius: 0.65rem;
+        background: var(--mat-sys-surface-container);
+        color: var(--mat-sys-on-surface);
+        font: inherit;
+    }
+
+    input:focus-visible {
+        outline: 2px solid var(--mat-sys-primary);
+        outline-offset: 2px;
+    }
+}
+
 // Subheader row for global search filters and options.
 .global-search-subheader {
     display: flex;
