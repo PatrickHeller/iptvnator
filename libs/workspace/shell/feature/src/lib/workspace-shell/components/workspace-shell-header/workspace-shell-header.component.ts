@@ -225,6 +225,7 @@ export class WorkspaceShellHeaderComponent {
         )
     );
 
+    readonly settingsRequested = output<void>();
     readonly backRequested = output<void>();
     readonly searchChanged = output<string>();
     readonly searchSubmitted = output<string>();
