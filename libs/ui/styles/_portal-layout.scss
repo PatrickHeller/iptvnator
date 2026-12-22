@@ -245,6 +245,37 @@
             flex: 1 1 auto;
         }
 
+        // PHC-TV compact phone composition: when a channel is playing, put
+        // the player and its EPG preview before the channel browser. The
+        // desktop order remains untouched; without an active player the
+        // existing channel-first selection layout is preserved.
+        :host:has(.video-player) {
+            .content-container {
+                order: -1;
+                flex: 0 0 auto;
+                max-height: 48vh;
+                min-height: 0;
+            }
+
+            .video-player {
+                flex: 0 0 clamp(150px, 29vh, 210px);
+                min-height: 0;
+            }
+
+            .epg.epg--inline {
+                --epg-inline-height: clamp(92px, 17vh, 132px);
+                flex: 0 1 var(--epg-inline-height);
+                min-height: 0;
+            }
+
+            .sidebar {
+                order: 1;
+                flex: 1 1 auto;
+                max-height: 42vh;
+                min-height: 72px;
+            }
+        }
+
         // Inside that container the guide is `flex: 0 0 <basis>` while the
         // video is `flex: 1 1 0`, so shrinking is distributed by basis and
         // the video — basis zero — absorbed none of it and collapsed. Here
