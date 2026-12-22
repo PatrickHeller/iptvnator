@@ -115,6 +115,17 @@
             }
             <button
                 mat-icon-button
+                type="button"
+                class="mobile-category-management"
+                data-test-id="live-category-management"
+                [attr.aria-label]="'XTREAM.CATEGORY_MANAGEMENT.TITLE' | translate"
+                [matTooltip]="'XTREAM.CATEGORY_MANAGEMENT.TITLE' | translate"
+                (click)="openLiveCategoryManagement()"
+            >
+                <mat-icon>filter_list</mat-icon>
+            </button>
+            <button
+                mat-icon-button
                 [matMenuTriggerFor]="channelSortMenu"
                 [matTooltip]="
                     ('WORKSPACE.SORT_LABEL' | translate) +
