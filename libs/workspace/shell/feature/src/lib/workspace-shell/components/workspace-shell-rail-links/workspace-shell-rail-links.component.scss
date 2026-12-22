@@ -91,6 +91,8 @@
 // have to follow. Without the row direction the host keeps stacking its
 // links downwards out of the 52px bar and they overlap the header.
 @include bp.width-below(phone) {
+    .portal-rail-link.rail-link--sources { display: none; }
+
     :host {
         width: auto;
     }
