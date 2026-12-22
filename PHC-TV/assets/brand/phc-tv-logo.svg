@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+  <title id="title">PHC-TV</title><desc id="desc">Television outline with play symbol and turquoise waves, followed by the PHC-TV wordmark.</desc>
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7FCFF"/><stop offset="1" stop-color="#A8E8F0"/></linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00D6D0"/><stop offset="1" stop-color="#48B8E8"/></linearGradient>
+  </defs>
+  <g transform="translate(22 24)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M95 24 L62 -8 M125 24 L158 -8" stroke="#00D6D0" stroke-width="13"/>
+    <rect x="20" y="28" width="180" height="132" rx="31" stroke="url(#screen)" stroke-width="15"/>
+    <path d="M94 65 L94 123 Q94 132 103 127 L151 101 Q161 96 151 90 L103 62 Q94 57 94 65Z" fill="#F7FCFF" stroke="none"/>
+    <path d="M8 179 Q52 154 98 179 T188 179" stroke="url(#wave)" stroke-width="13"/>
+    <path d="M20 201 Q65 178 110 201 T200 201" stroke="url(#wave)" stroke-width="9" opacity=".72"/>
+  </g>
+  <text x="265" y="163" fill="#F7FCFF" font-family="Inter,Montserrat,Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="-4">PHC-TV</text>
+</svg>
