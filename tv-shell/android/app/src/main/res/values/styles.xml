@@ -3,12 +3,12 @@
     <!-- Dark, full-screen, no action bar: a TV app. Built-in Material theme, no AndroidX. -->
     <style name="Theme.TvShell" parent="android:Theme.Material.NoActionBar.Fullscreen">
         <item name="android:windowBackground">@android:color/black</item>
-        <item name="android:colorPrimary">#2f6fed</item>
-        <item name="android:colorAccent">#7cc4ff</item>
-        <item name="android:colorControlActivated">#7cc4ff</item>
-        <item name="android:colorControlHighlight">#337cc4ff</item>
+        <item name="android:colorPrimary">#102D49</item>
+        <item name="android:colorAccent">#00D6D0</item>
+        <item name="android:colorControlActivated">#00D6D0</item>
+        <item name="android:colorControlHighlight">#3300D6D0</item>
         <item name="android:textColorPrimary">#f5f5f7</item>
-        <item name="android:textColorSecondary">#b0b0b8</item>
+        <item name="android:textColorSecondary">#A9C2D2</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
@@ -16,7 +16,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">28dp</item>
-        <item name="android:textColor">#7cc4ff</item>
+        <item name="android:textColor">#00D6D0</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
     </style>
