@@ -55,7 +55,7 @@ public final class PairingLink {
         try {
             if (input == null || input.length() > 2048) throw new IllegalArgumentException();
             URI uri = new URI(input);
-            if (!"iptvnator".equals(uri.getScheme()) || !"pair".equals(uri.getRawAuthority())
+            if (!"phctv".equals(uri.getScheme()) || !"pair".equals(uri.getRawAuthority())
                 || !"".equals(uri.getRawPath()) || uri.getRawFragment() != null
                 || uri.getRawQuery() == null) throw new IllegalArgumentException();
             Map<String, String> fields = new HashMap<>();
