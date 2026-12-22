@@ -31,6 +31,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
     MenuItemRadioCheckDirective,
@@ -114,6 +115,7 @@ import {
     SourceActivityService,
 } from '@iptvnator/services';
 import { LiveStreamAutoOpenStateService } from './live-stream-auto-open-state.service';
+import { CategoryManagementDialogComponent } from '../category-management-dialog/category-management-dialog.component';
 import { createPlaybackSessionKey } from '@iptvnator/playback/util';
 import { injectXtreamRecentHistory } from '../xtream-recent-history';
 
@@ -198,6 +200,7 @@ export class LiveStreamLayoutComponent
     private readonly hostElement = inject(ElementRef<HTMLElement>);
     private readonly route = inject(ActivatedRoute);
     private readonly router = inject(Router);
+    private readonly dialog = inject(MatDialog);
     readonly guide = inject(XtreamLiveGuideService);
     private readonly guideSource = inject(XtreamEpgGuideSourceService);
     private readonly xtreamStore = inject(XtreamStore);
@@ -248,6 +251,22 @@ export class LiveStreamLayoutComponent
     readonly selectedCategoryId = this.xtreamStore.selectedCategoryId;
     readonly channelNavigation = inject(XtreamLiveChannelNavigationService);
     readonly liveChannelSortMode = this.channelNavigation.sortMode;
+
+    openLiveCategoryManagement(): void {
+        const playlist = this.xtreamStore.currentPlaylist();
+        if (!playlist?.id) return;
+
+        this.dialog.open(CategoryManagementDialogComponent, {
+            data: {
+                playlistId: playlist.id,
+                contentType: 'live',
+                itemCounts: this.categoryItemCounts(),
+            },
+            width: 'min(560px, calc(100vw - 24px))',
+            maxWidth: '100vw',
+            panelClass: 'category-management-dialog',
+        });
+    }
 
     private readonly fullscreenChannelPanelTemplate = viewChild<
         TemplateRef<FullscreenChannelPanelContext>
