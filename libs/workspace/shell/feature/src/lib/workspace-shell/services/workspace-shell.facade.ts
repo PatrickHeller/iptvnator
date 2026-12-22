@@ -249,6 +249,10 @@ export class WorkspaceShellFacade {
         this.header.toggleLiveSidebar();
     }
 
+    openSettings(): void {
+        void this.router.navigate(['/workspace/settings/general']);
+    }
+
     goBack(): void {
         this.backNavigation.goBack();
     }
