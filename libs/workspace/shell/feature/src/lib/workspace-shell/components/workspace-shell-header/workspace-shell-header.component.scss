@@ -58,6 +58,11 @@
 
 // Above the phone breakpoint the context panel is always visible beside the
 // content, so its drawer toggle would open nothing — it exists only at ≤640px.
+ .phone-settings-button {
+    display: none;
+    app-region: no-drag;
+}
+
 .context-drawer-toggle {
     display: none;
     app-region: no-drag;
@@ -485,6 +490,8 @@
 }
 
 @include bp.width-below(phone) {
+    .phone-settings-button { display: inline-flex; flex: 0 0 auto; }
+
     .workspace-header {
         padding-inline: 8px;
         gap: 8px;
