@@ -56,19 +56,19 @@
     </ng-container>
 
     <ng-container subheader>
-        @if (isGlobalSearch) {
-            <div class="global-search-subheader">
-                <label class="global-search-input">
-                    <input
-                        type="search"
-                        autocomplete="off"
-                        [ngModel]="searchTerm()"
-                        (ngModelChange)="xtreamStore.setSearchTerm($event)"
-                        placeholder="Inhalte suchen …"
-                        aria-label="Inhalte suchen"
-                        data-test-id="global-search-input"
-                    />
-                </label>
+        <div class="global-search-subheader">
+            <label class="global-search-input">
+                <input
+                    type="search"
+                    autocomplete="off"
+                    [ngModel]="searchTerm()"
+                    (ngModelChange)="xtreamStore.setSearchTerm($event)"
+                    placeholder="Inhalte suchen …"
+                    aria-label="Inhalte suchen"
+                    data-test-id="global-search-input"
+                />
+            </label>
+            @if (isGlobalSearch) {
                 <div class="global-search-controls">
                     <div class="global-search-filters">
                         @for (filter of filterConfig; track filter.key) {
@@ -103,8 +103,8 @@
                         </mat-checkbox>
                     </div>
                 </div>
-            </div>
-        }
+            }
+        </div>
     </ng-container>
 
     <ng-container results-prefix>
