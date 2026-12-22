@@ -25,7 +25,7 @@ export const SETTINGS_SECTION_DEFINITIONS: readonly SettingsSectionDefinition[] 
     [
         {
             id: 'sources',
-            navLabelKey: 'SOURCE_SYNC.TITLE',
+            navLabelKey: 'WORKSPACE.SHELL.RAIL_SOURCES',
             icon: 'library_books',
             group: 'library',
         },
