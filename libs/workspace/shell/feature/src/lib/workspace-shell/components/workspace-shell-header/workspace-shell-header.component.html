@@ -157,9 +157,6 @@
          workspace-shell-header-overflow.ts); Back, the switcher, search
          and downloads never move. -->
     <div class="header-actions-cluster">
-        <button type="button" mat-icon-button class="phone-settings-button" data-test-id="phone-settings-button" (click)="settingsRequested.emit()" [matTooltip]="'WORKSPACE.SHELL.OPEN_SETTINGS' | translate" [attr.aria-label]="'WORKSPACE.SHELL.OPEN_SETTINGS' | translate">
-            <mat-icon>settings</mat-icon>
-        </button>
         @if (hasInlineContextualActions()) {
             <div class="header-actions header-actions--contextual">
                 @if (!isSettingsRoute()) {
