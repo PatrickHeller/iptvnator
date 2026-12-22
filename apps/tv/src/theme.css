@@ -180,23 +180,16 @@ aside:focus-within::before,
     letter-spacing: -1.2px;
     white-space: nowrap;
     pointer-events: none;
-    color: var(--tv-accent);
-}
-.wordmark span {
     color: var(--tv-text);
 }
-/* The rest of the name appears with the labels. */
-.wordmark::after {
-    content: 'nator';
+.wordmark span {
+    color: var(--tv-accent);
 }
-.wordmark::after,
 .nav-label {
     opacity: 0;
     transition: opacity 0.18s;
 }
-aside:focus-within .wordmark::after,
 aside:focus-within .nav-label,
-.tv-pointer aside.rail-open .wordmark::after,
 .tv-pointer aside.rail-open .nav-label {
     opacity: 1;
 }
