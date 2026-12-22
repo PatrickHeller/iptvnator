@@ -3,7 +3,7 @@ package org.tvshell.iptvnator.ui;
 /** QR links are untrusted: exact scheme, authority, origin and unique fields only. */
 public final class PairingLinkTest {
     private static final String ID = "A".repeat(43);
-    private static final String VALID = "iptvnator://pair?server=https%3A%2F%2Fserver.example&invite=" + ID;
+    private static final String VALID = "phctv://pair?server=https%3A%2F%2Fserver.example&invite=" + ID;
 
     private static void reject(String value) {
         try { PairingLink.parse(value); throw new AssertionError("Accepted invalid link"); }
@@ -60,9 +60,9 @@ public final class PairingLinkTest {
         if (!PairingLink.isApprovalCode("http://192.168.1.2:4334/approve-device/" + ID)
             || PairingLink.isApprovalCode("http://8.8.8.8:4334/approve-device/" + ID)
             || PairingLink.isApprovalCode("https://server.example/pair-device#" + ID)) throw new AssertionError();
-        PairingLink.parse("iptvnator://pair?invite=" + ID + "&server=http%3A%2F%2F192.168.1.2%3A8080");
+        PairingLink.parse("phctv://pair?invite=" + ID + "&server=http%3A%2F%2F192.168.1.2%3A8080");
         reject(null);
-        reject(VALID.replace("iptvnator", "https"));
+        reject(VALID.replace("phctv", "https"));
         reject(VALID.replace("//pair", "//pair.evil.test"));
         reject(VALID.replace("//pair", "//user@pair"));
         reject(VALID.replace("//pair", "//pair:80"));
