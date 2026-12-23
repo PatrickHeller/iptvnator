@@ -58,6 +58,10 @@
                     style="@style/NativePlayerAction"
                     android:text="@string/native_playback_quality" />
                 <Button
+                    android:id="@+id/native_info"
+                    style="@style/NativePlayerAction"
+                    android:text="@string/native_playback_info" />
+                <Button
                     android:id="@+id/native_picture"
                     style="@style/NativePlayerAction"
                     android:text="@string/native_playback_picture" />
