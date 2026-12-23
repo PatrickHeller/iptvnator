@@ -12,6 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.media3.common.C;
+import androidx.media3.common.Format;
 import androidx.media3.common.Player;
 import androidx.media3.common.Tracks;
 import androidx.media3.common.util.UnstableApi;
@@ -30,6 +31,9 @@ final class NativePlayerControls {
     private final Button subtitles;
     private final Button quality;
     private final Button picture;
+    private final Button info;
+    private String videoDecoderName;
+    private String audioDecoderName;
     private Dialog dialog;
     private boolean failed;
 
@@ -41,6 +45,7 @@ final class NativePlayerControls {
         subtitles = activity.findViewById(R.id.native_subtitles);
         quality = activity.findViewById(R.id.native_quality);
         picture = activity.findViewById(R.id.native_picture);
+        info = activity.findViewById(R.id.native_info);
         int padding = Math.round(8 * activity.getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(bar, (view, insets) -> {
             Insets cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
@@ -52,6 +57,7 @@ final class NativePlayerControls {
         subtitles.setOnClickListener(button -> showTracks(C.TRACK_TYPE_TEXT, R.string.native_playback_subtitles, subtitles));
         quality.setOnClickListener(button -> showQuality());
         picture.setOnClickListener(button -> showPicture());
+        info.setOnClickListener(button -> showInfo());
         playerView.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener)
             visibility -> bar.setVisibility(failed ? View.VISIBLE : visibility));
         updateTracks(Tracks.EMPTY);
@@ -99,6 +105,58 @@ final class NativePlayerControls {
             .setSingleChoiceItems(new String[] { activity.getString(R.string.native_playback_original) }, 0,
                 (dialog, index) -> dialog.dismiss())
             .setNegativeButton(android.R.string.cancel, null).create(), quality);
+    }
+
+
+    void updateDecoderNames(String video, String audio) {
+        videoDecoderName = video;
+        audioDecoderName = audio;
+    }
+
+    private Format selectedFormat(Player player, int type) {
+        for (Tracks.Group group : player.getCurrentTracks().getGroups()) {
+            if (group.getType() != type) continue;
+            for (int i = 0; i < group.length; i++) {
+                if (group.isTrackSelected(i)) return group.getTrackFormat(i);
+            }
+        }
+        return null;
+    }
+
+    private String formatDetails(Format format, boolean video) {
+        if (format == null) return activity.getString(R.string.native_info_unavailable);
+        StringBuilder value = new StringBuilder();
+        if (format.sampleMimeType != null) value.append(format.sampleMimeType);
+        if (format.codecs != null) value.append(" (").append(format.codecs).append(')');
+        if (video) {
+            if (format.width > 0 && format.height > 0) value.append("\\n").append(format.width).append(" × ").append(format.height);
+            if (format.frameRate > 0) value.append("\\n").append(String.format(java.util.Locale.getDefault(), "%.2f fps", format.frameRate));
+            if (format.colorInfo != null) value.append("\\n").append(activity.getString(R.string.native_info_color_space, format.colorInfo.colorSpace, format.colorInfo.colorTransfer));
+        } else {
+            if (format.channelCount > 0) value.append("\\n").append(activity.getString(R.string.native_info_channels, format.channelCount));
+            if (format.sampleRate > 0) value.append("\\n").append(activity.getString(R.string.native_info_sample_rate, format.sampleRate));
+        }
+        return value.length() == 0 ? activity.getString(R.string.native_info_unavailable) : value.toString();
+    }
+
+    private void showInfo() {
+        Player player = playerView.getPlayer();
+        if (player == null) return;
+        String state;
+        switch (player.getPlaybackState()) {
+            case Player.STATE_READY: state = activity.getString(R.string.native_info_ready); break;
+            case Player.STATE_BUFFERING: state = activity.getString(R.string.native_info_buffering); break;
+            case Player.STATE_ENDED: state = activity.getString(R.string.native_info_ended); break;
+            default: state = activity.getString(R.string.native_info_idle); break;
+        }
+        String message = activity.getString(R.string.native_info_message,
+            player.isPlaying() ? activity.getString(R.string.native_info_playing) : state,
+            formatDetails(selectedFormat(player, C.TRACK_TYPE_VIDEO), true),
+            videoDecoderName == null ? activity.getString(R.string.native_info_unavailable) : videoDecoderName,
+            formatDetails(selectedFormat(player, C.TRACK_TYPE_AUDIO), false),
+            audioDecoderName == null ? activity.getString(R.string.native_info_unavailable) : audioDecoderName);
+        show(new AlertDialog.Builder(activity).setTitle(R.string.native_playback_info)
+            .setMessage(message).setPositiveButton(android.R.string.ok, null).create(), info);
     }
 
     private void showPicture() {
@@ -159,6 +217,7 @@ final class NativePlayerControls {
         subtitles.setEnabled(false);
         quality.setEnabled(false);
         picture.setEnabled(false);
+        info.setEnabled(true);
         activity.findViewById(R.id.native_mute).setEnabled(false);
     }
 }
