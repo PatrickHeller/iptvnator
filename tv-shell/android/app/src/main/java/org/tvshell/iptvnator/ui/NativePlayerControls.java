@@ -130,11 +130,11 @@ final class NativePlayerControls {
         if (format.codecs != null) value.append(" (").append(format.codecs).append(')');
         if (video) {
             if (format.width > 0 && format.height > 0) value.append("\n").append(format.width).append(" × ").append(format.height);
-            if (format.frameRate > 0) value.append("\\n").append(String.format(java.util.Locale.getDefault(), "%.2f fps", format.frameRate));
-            if (format.colorInfo != null) value.append("\\n").append(activity.getString(R.string.native_info_color_space, format.colorInfo.colorSpace, format.colorInfo.colorTransfer));
+            if (format.frameRate > 0) value.append("\n").append(String.format(java.util.Locale.getDefault(), "%.2f fps", format.frameRate));
+            if (format.colorInfo != null) value.append("\n").append(activity.getString(R.string.native_info_color_space, format.colorInfo.colorSpace, format.colorInfo.colorTransfer));
         } else {
-            if (format.channelCount > 0) value.append("\\n").append(activity.getString(R.string.native_info_channels, format.channelCount));
-            if (format.sampleRate > 0) value.append("\\n").append(activity.getString(R.string.native_info_sample_rate, format.sampleRate));
+            if (format.channelCount > 0) value.append("\n").append(activity.getString(R.string.native_info_channels, format.channelCount));
+            if (format.sampleRate > 0) value.append("\n").append(activity.getString(R.string.native_info_sample_rate, format.sampleRate));
         }
         return value.length() == 0 ? activity.getString(R.string.native_info_unavailable) : value.toString();
     }
