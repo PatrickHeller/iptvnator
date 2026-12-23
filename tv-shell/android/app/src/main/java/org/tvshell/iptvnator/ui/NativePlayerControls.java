@@ -129,7 +129,7 @@ final class NativePlayerControls {
         if (format.sampleMimeType != null) value.append(format.sampleMimeType);
         if (format.codecs != null) value.append(" (").append(format.codecs).append(')');
         if (video) {
-            if (format.width > 0 && format.height > 0) value.append("\\n").append(format.width).append(" × ").append(format.height);
+            if (format.width > 0 && format.height > 0) value.append("\n").append(format.width).append(" × ").append(format.height);
             if (format.frameRate > 0) value.append("\\n").append(String.format(java.util.Locale.getDefault(), "%.2f fps", format.frameRate));
             if (format.colorInfo != null) value.append("\\n").append(activity.getString(R.string.native_info_color_space, format.colorInfo.colorSpace, format.colorInfo.colorTransfer));
         } else {
