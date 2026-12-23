@@ -141,6 +141,25 @@
     <string name="native_playback_subtitles">Subtitles</string>
     <string name="native_playback_quality">Quality</string>
     <string name="native_playback_picture">Picture</string>
+    <string name="native_playback_info">Info</string>
+    <string name="native_info_unavailable">Not available</string>
+    <string name="native_info_ready">Ready</string>
+    <string name="native_info_buffering">Buffering</string>
+    <string name="native_info_ended">Ended</string>
+    <string name="native_info_idle">Idle</string>
+    <string name="native_info_playing">Playing</string>
+    <string name="native_info_channels">Channels: %1$d</string>
+    <string name="native_info_sample_rate">Sample rate: %1$d Hz</string>
+    <string name="native_info_color_space">Colour space: %1$d / transfer: %2$d</string>
+    <string name="native_info_message">Playback: %1$s
+
+Video
+%2$s
+Decoder: %3$s
+
+Audio
+%4$s
+Decoder: %5$s</string>
     <string name="native_playback_original">Original</string>
     <string name="native_playback_subtitles_on">Subtitles: on</string>
     <string name="native_playback_subtitles_off">Subtitles: off</string>
