@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.media3.common.AudioAttributes;
 import androidx.media3.common.C;
 import androidx.media3.common.ForwardingPlayer;
+import androidx.media3.common.Format;
 import androidx.media3.common.ForwardingSimpleBasePlayer;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
@@ -29,6 +30,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.okhttp.OkHttpDataSource;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import androidx.media3.exoplayer.analytics.PlaybackStats;
 import androidx.media3.exoplayer.analytics.PlaybackStatsListener;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
@@ -61,6 +63,8 @@ public final class NativePlayerActivity extends Activity {
     private float nativeVolume;
     private float audibleVolume;
     private PlaybackStatsListener stats;
+    private String videoDecoderName;
+    private String audioDecoderName;
     private HttpUrl stream;
     private volatile boolean retryNeedsFreshLink;
     private OkHttpClient httpClient;
@@ -205,6 +209,21 @@ public final class NativePlayerActivity extends Activity {
         }
         player.setTrackSelectionParameters(trackPreferences);
         stats = new PlaybackStatsListener(false, null);
+        player.addAnalyticsListener(new AnalyticsListener() {
+            @Override
+            public void onVideoDecoderInitialized(EventTime eventTime, String decoderName,
+                    long initializedTimestampMs, long initializationDurationMs) {
+                videoDecoderName = decoderName;
+                controls.updateDecoderNames(videoDecoderName, audioDecoderName);
+            }
+
+            @Override
+            public void onAudioDecoderInitialized(EventTime eventTime, String decoderName,
+                    long initializedTimestampMs, long initializationDurationMs) {
+                audioDecoderName = decoderName;
+                controls.updateDecoderNames(videoDecoderName, audioDecoderName);
+            }
+        });
         player.addAnalyticsListener(stats);
         player.addListener(new Player.Listener() {
             @Override
