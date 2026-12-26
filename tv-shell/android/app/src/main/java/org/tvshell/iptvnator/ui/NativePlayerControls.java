@@ -139,6 +139,23 @@ final class NativePlayerControls {
         return value.length() == 0 ? activity.getString(R.string.native_info_unavailable) : value.toString();
     }
 
+    private void showDecoderMode() {
+        String[] modes = {
+            activity.getString(R.string.native_decoder_auto),
+            activity.getString(R.string.native_decoder_hardware),
+            activity.getString(R.string.native_decoder_software)
+        };
+        NativePlayerActivity nativeActivity = (NativePlayerActivity) activity;
+        String current = nativeActivity.getDecoderMode();
+        int selected = "hardware".equals(current) ? 1 : ("software".equals(current) ? 2 : 0);
+        show(new AlertDialog.Builder(activity).setTitle(R.string.native_info_decoder_mode)
+            .setSingleChoiceItems(modes, selected, (choice, index) -> {
+                String mode = index == 1 ? "hardware" : (index == 2 ? "software" : "auto");
+                choice.dismiss();
+                nativeActivity.setDecoderMode(mode);
+            }).setNegativeButton(android.R.string.cancel, null).create(), info);
+    }
+
     private void showInfo() {
         Player player = playerView.getPlayer();
         if (player == null) return;
@@ -155,8 +172,18 @@ final class NativePlayerControls {
             videoDecoderName == null ? activity.getString(R.string.native_info_unavailable) : videoDecoderName,
             formatDetails(selectedFormat(player, C.TRACK_TYPE_AUDIO), false),
             audioDecoderName == null ? activity.getString(R.string.native_info_unavailable) : audioDecoderName);
+        NativePlayerActivity nativeActivity = (NativePlayerActivity) activity;
+        String mode = nativeActivity.getDecoderMode();
+        String modeLabel = activity.getString("hardware".equals(mode) ? R.string.native_decoder_hardware
+            : ("software".equals(mode) ? R.string.native_decoder_software : R.string.native_decoder_auto));
+        message += "\n\n" + activity.getString(R.string.native_info_decoder_mode) + ": " + modeLabel;
         show(new AlertDialog.Builder(activity).setTitle(R.string.native_playback_info)
-            .setMessage(message).setPositiveButton(android.R.string.ok, null).create(), info);
+            .setMessage(message)
+            .setNeutralButton(R.string.native_info_change_decoder, (dialog, which) -> {
+                dialog.dismiss();
+                info.post(this::showDecoderMode);
+            })
+            .setPositiveButton(android.R.string.ok, null).create(), info);
     }
 
     private void showPicture() {
