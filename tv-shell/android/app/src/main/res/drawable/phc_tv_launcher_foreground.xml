@@ -4,13 +4,35 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#00000000" android:strokeColor="#00D6D0" android:strokeWidth="4.5"
-        android:strokeLineCap="round" android:pathData="M43,25 L32,14 M65,25 L76,14"/>
-    <path android:fillColor="#00000000" android:strokeColor="#EAFBFF" android:strokeWidth="4.5"
-        android:pathData="M24,30 C24,25 28,22 33,22 L75,22 C80,22 84,26 84,31 L84,61 C84,66 80,70 75,70 L33,70 C28,70 24,66 24,61 Z"/>
-    <path android:fillColor="#F7FCFF" android:pathData="M47,35 C47,33 49,32 51,34 L66,44 C68,45 68,48 66,49 L51,59 C49,60 47,59 47,57 Z"/>
-    <path android:fillColor="#00000000" android:strokeColor="#00D6D0" android:strokeWidth="4.5"
-        android:strokeLineCap="round" android:pathData="M17,79 C27,73 37,73 47,79 C57,85 67,85 77,79 C83,75 89,75 95,79"/>
-    <path android:fillColor="#00000000" android:strokeColor="#48B8E8" android:strokeWidth="3"
-        android:strokeLineCap="round" android:pathData="M21,88 C31,83 40,83 50,88 C60,93 70,93 80,88 C85,85 90,85 94,88"/>
+    <!-- Antenna -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#EAFBFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M43,28 L31,16 M65,28 L77,16" />
+    <path android:fillColor="#EAFBFF" android:pathData="M25,15 A6,6 0,1 0,37 15 A6,6 0,1 0,25 15" />
+    <path android:fillColor="#EAFBFF" android:pathData="M71,15 A6,6 0,1 0,83 15 A6,6 0,1 0,71 15" />
+
+    <!-- Television bezel and screen -->
+    <path android:fillColor="#EAFBFF"
+        android:pathData="M17,31 C17,25 22,21 28,21 L80,21 C86,21 91,26 91,32 L91,68 C91,74 86,79 80,79 L28,79 C22,79 17,74 17,68 Z" />
+    <path android:fillColor="#061B35"
+        android:pathData="M22,33 C22,29 25,26 29,26 L79,26 C83,26 86,29 86,33 L86,67 C86,71 83,74 79,74 L29,74 C25,74 22,71 22,67 Z" />
+
+    <!-- Bright play symbol -->
+    <path android:fillColor="#00E5D5"
+        android:pathData="M43,37 C43,34 46,33 49,35 L68,47 C71,49 71,52 68,54 L49,66 C46,68 43,66 43,63 Z" />
+
+    <!-- PHC-TV signature waves -->
+    <path android:fillColor="#00000000"
+        android:strokeColor="#00E5D5"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M14,87 C26,80 38,80 50,87 C62,94 74,94 86,87" />
+    <path android:fillColor="#00000000"
+        android:strokeColor="#36BFE8"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M20,96 C30,91 40,91 50,96 C60,101 70,101 80,96" />
 </vector>
