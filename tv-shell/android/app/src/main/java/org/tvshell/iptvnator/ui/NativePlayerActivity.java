@@ -30,6 +30,10 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.okhttp.OkHttpDataSource;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.mediacodec.MediaCodecInfo;
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector;
+import java.util.ArrayList;
+import java.util.List;
 import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import androidx.media3.exoplayer.analytics.PlaybackStats;
 import androidx.media3.exoplayer.analytics.PlaybackStatsListener;
@@ -65,6 +69,7 @@ public final class NativePlayerActivity extends Activity {
     private PlaybackStatsListener stats;
     private String videoDecoderName;
     private String audioDecoderName;
+    private String decoderMode = "auto";
     private HttpUrl stream;
     private volatile boolean retryNeedsFreshLink;
     private OkHttpClient httpClient;
@@ -121,6 +126,7 @@ public final class NativePlayerActivity extends Activity {
         seedCaptions = getIntent().getBooleanExtra("captions", false);
         position = live ? 0 : getIntent().getLongExtra("position", 0);
         if (savedState != null) {
+            decoderMode = savedState.getString("decoderMode", "auto");
             nativeVolume = savedState.getFloat("volume", nativeVolume);
             position = savedState.getLong("position");
             duration = savedState.getLong("duration");
@@ -191,7 +197,19 @@ public final class NativePlayerActivity extends Activity {
             });
         }
         DefaultRenderersFactory renderers = new DefaultRenderersFactory(this)
-            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON);
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+            .setMediaCodecSelector((mimeType, requiresSecureDecoder, requiresTunnelingDecoder) -> {
+                List<MediaCodecInfo> available = MediaCodecSelector.DEFAULT.getDecoderInfos(
+                    mimeType, requiresSecureDecoder, requiresTunnelingDecoder);
+                if ("auto".equals(decoderMode)) return available;
+                List<MediaCodecInfo> filtered = new ArrayList<>();
+                for (MediaCodecInfo codec : available) {
+                    if ("hardware".equals(decoderMode) ? codec.hardwareAccelerated : codec.softwareOnly) {
+                        filtered.add(codec);
+                    }
+                }
+                return filtered;
+            });
         player = new ExoPlayer.Builder(this, renderers)
             .setMediaSourceFactory(mediaSources)
             .setSeekBackIncrementMs(15_000)
@@ -355,6 +373,15 @@ public final class NativePlayerActivity extends Activity {
         return httpClient;
     }
 
+    String getDecoderMode() { return decoderMode; }
+
+    void setDecoderMode(String mode) {
+        if (mode == null || mode.equals(decoderMode) || player == null) return;
+        snapshot();
+        decoderMode = mode;
+        recreate();
+    }
+
     private void prepareStream(HttpUrl url) {
         canSnapshotCurrentPlayer = false;
         preserveSavedPosition = false;
@@ -473,6 +500,7 @@ public final class NativePlayerActivity extends Activity {
         outState.putBoolean("started", started);
         outState.putLong("played", playedMs());
         outState.putBoolean("failed", failed);
+        outState.putString("decoderMode", decoderMode);
         outState.putBoolean("hls", hls);
         outState.putBoolean("playWhenReady", autoplay);
         outState.putBoolean("seedCaptions", seedCaptions);
