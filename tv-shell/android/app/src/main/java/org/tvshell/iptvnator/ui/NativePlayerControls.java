@@ -32,6 +32,7 @@ final class NativePlayerControls {
     private final Button quality;
     private final Button picture;
     private final Button info;
+    private final Button decoder;
     private String videoDecoderName;
     private String audioDecoderName;
     private Dialog dialog;
@@ -46,6 +47,7 @@ final class NativePlayerControls {
         quality = activity.findViewById(R.id.native_quality);
         picture = activity.findViewById(R.id.native_picture);
         info = activity.findViewById(R.id.native_info);
+        decoder = activity.findViewById(R.id.native_decoder);
         int padding = Math.round(8 * activity.getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(bar, (view, insets) -> {
             Insets cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
@@ -58,6 +60,7 @@ final class NativePlayerControls {
         quality.setOnClickListener(button -> showQuality());
         picture.setOnClickListener(button -> showPicture());
         info.setOnClickListener(button -> showInfo());
+        decoder.setOnClickListener(button -> showDecoderMode());
         playerView.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener)
             visibility -> bar.setVisibility(failed ? View.VISIBLE : visibility));
         updateTracks(Tracks.EMPTY);
@@ -153,7 +156,7 @@ final class NativePlayerControls {
                 String mode = index == 1 ? "hardware" : (index == 2 ? "software" : "auto");
                 choice.dismiss();
                 nativeActivity.setDecoderMode(mode);
-            }).setNegativeButton(android.R.string.cancel, null).create(), info);
+            }).setNegativeButton(android.R.string.cancel, null).create(), decoder);
     }
 
     private void showInfo() {
@@ -179,10 +182,6 @@ final class NativePlayerControls {
         message += "\n\n" + activity.getString(R.string.native_info_decoder_mode) + ": " + modeLabel;
         show(new AlertDialog.Builder(activity).setTitle(R.string.native_playback_info)
             .setMessage(message)
-            .setNeutralButton(R.string.native_info_change_decoder, (dialog, which) -> {
-                dialog.dismiss();
-                info.post(this::showDecoderMode);
-            })
             .setPositiveButton(android.R.string.ok, null).create(), info);
     }
 
