@@ -45,30 +45,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/native_audio"
-                    style="@style/NativePlayerAction"
-                    android:text="@string/native_playback_audio" />
-                <Button
-                    android:id="@+id/native_subtitles"
-                    style="@style/NativePlayerAction"
-                    android:text="@string/native_playback_subtitles" />
-                <Button
-                    android:id="@+id/native_quality"
-                    style="@style/NativePlayerAction"
-                    android:text="@string/native_playback_quality" />
-                <Button
-                    android:id="@+id/native_decoder"
-                    style="@style/NativePlayerAction"
-                    android:text="@string/native_decoder_button" />
-                <Button
-                    android:id="@+id/native_info"
-                    style="@style/NativePlayerAction"
-                    android:text="@string/native_playback_info" />
-                <Button
-                    android:id="@+id/native_picture"
-                    style="@style/NativePlayerAction"
-                    android:text="@string/native_playback_picture" />
+                
             </LinearLayout>
         </HorizontalScrollView>
 
