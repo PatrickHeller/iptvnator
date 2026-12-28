@@ -141,6 +141,7 @@
     <string name="native_playback_subtitles">Sous-titres</string>
     <string name="native_playback_quality">Qualité</string>
     <string name="native_playback_picture">Image</string>
+    <string name="native_playback_stream_info">Informations du flux</string>
     <string name="native_playback_original">Originale</string>
     <string name="native_playback_subtitles_on">Sous-titres : activés</string>
     <string name="native_playback_subtitles_off">Sous-titres : désactivés</string>
