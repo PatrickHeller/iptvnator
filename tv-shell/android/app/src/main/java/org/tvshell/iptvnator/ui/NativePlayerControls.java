@@ -42,10 +42,10 @@ final class NativePlayerControls {
         this.activity = activity;
         this.playerView = playerView;
         bar = activity.findViewById(R.id.native_controls);
-        audio = activity.findViewById(R.id.native_audio);
-        subtitles = activity.findViewById(R.id.native_subtitles);
-        quality = activity.findViewById(R.id.native_quality);
-        picture = activity.findViewById(R.id.native_picture);
+        audio = null;
+        subtitles = null;
+        quality = null;
+        picture = null;
         info = null;
         decoder = null;
         int padding = Math.round(8 * activity.getResources().getDisplayMetrics().density);
@@ -55,10 +55,6 @@ final class NativePlayerControls {
             return insets;
         });
         activity.findViewById(R.id.native_back).setOnClickListener(button -> activity.finish());
-        audio.setOnClickListener(button -> showTracks(C.TRACK_TYPE_AUDIO, R.string.native_playback_audio, audio));
-        subtitles.setOnClickListener(button -> showTracks(C.TRACK_TYPE_TEXT, R.string.native_playback_subtitles, subtitles));
-        quality.setOnClickListener(button -> showQuality());
-        picture.setOnClickListener(button -> showPicture());
         View settings = playerView.findViewById(androidx.media3.ui.R.id.exo_settings);
         if (settings != null) settings.setOnClickListener(button -> showSettings());
         playerView.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener)
@@ -69,13 +65,15 @@ final class NativePlayerControls {
 
     void updateTracks(Tracks tracks) {
         if (failed) return;
-        audio.setEnabled(supportedTracks(tracks, C.TRACK_TYPE_AUDIO) > 0);
-        subtitles.setEnabled(supportedTracks(tracks, C.TRACK_TYPE_TEXT) > 0);
+        if (audio != null) audio.setEnabled(supportedTracks(tracks, C.TRACK_TYPE_AUDIO) > 0);
+        if (subtitles != null) subtitles.setEnabled(supportedTracks(tracks, C.TRACK_TYPE_TEXT) > 0);
         boolean captions = tracks.isTypeSelected(C.TRACK_TYPE_TEXT);
-        subtitles.setSelected(captions);
-        subtitles.setContentDescription(activity.getString(captions
-            ? R.string.native_playback_subtitles_on : R.string.native_playback_subtitles_off));
-        quality.setEnabled(supportedTracks(tracks, C.TRACK_TYPE_VIDEO) > 0);
+        if (subtitles != null) {
+            subtitles.setSelected(captions);
+            subtitles.setContentDescription(activity.getString(captions
+                ? R.string.native_playback_subtitles_on : R.string.native_playback_subtitles_off));
+        }
+        if (quality != null) quality.setEnabled(supportedTracks(tracks, C.TRACK_TYPE_VIDEO) > 0);
     }
 
     private static int supportedTracks(Tracks tracks, int type) {
@@ -223,7 +221,7 @@ final class NativePlayerControls {
 
     private void updatePicture() {
         String mode = activity.getResources().getStringArray(R.array.native_picture_modes)[playerView.getPictureMode()];
-        picture.setContentDescription(activity.getString(R.string.native_playback_picture_description, mode));
+        if (picture != null) picture.setContentDescription(activity.getString(R.string.native_playback_picture_description, mode));
     }
 
     private void show(Dialog next, View anchor) {
@@ -251,7 +249,7 @@ final class NativePlayerControls {
         if (event.getAction() != KeyEvent.ACTION_DOWN || dialog != null) return false;
         if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP && !bar.hasFocus()) {
             playerView.showController();
-            (audio.isEnabled() ? audio : activity.findViewById(R.id.native_back)).requestFocus();
+            activity.findViewById(R.id.native_back).requestFocus();
             return true;
         }
         if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_DOWN && bar.hasFocus() && playerView.getUseController()) {
@@ -266,10 +264,10 @@ final class NativePlayerControls {
         failed = true;
         dismiss();
         bar.setVisibility(View.VISIBLE);
-        audio.setEnabled(false);
-        subtitles.setEnabled(false);
-        quality.setEnabled(false);
-        picture.setEnabled(false);
+        if (audio != null) audio.setEnabled(false);
+        if (subtitles != null) subtitles.setEnabled(false);
+        if (quality != null) quality.setEnabled(false);
+        if (picture != null) picture.setEnabled(false);
 
         activity.findViewById(R.id.native_mute).setEnabled(false);
     }
