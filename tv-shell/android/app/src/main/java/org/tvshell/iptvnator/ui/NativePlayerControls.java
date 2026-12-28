@@ -31,8 +31,6 @@ final class NativePlayerControls {
     private final Button subtitles;
     private final Button quality;
     private final Button picture;
-    private final Button info;
-    private final Button decoder;
     private String videoDecoderName;
     private String audioDecoderName;
     private Dialog dialog;
@@ -46,8 +44,6 @@ final class NativePlayerControls {
         subtitles = null;
         quality = null;
         picture = null;
-        info = null;
-        decoder = null;
         int padding = Math.round(8 * activity.getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(bar, (view, insets) -> {
             Insets cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
@@ -141,13 +137,17 @@ final class NativePlayerControls {
     void attachSettingsButton() {
         playerView.post(() -> {
             View settings = playerView.findViewById(androidx.media3.ui.R.id.exo_settings);
-            if (settings != null) settings.setOnClickListener(button -> showSettings());
+            if (settings != null) {
+                settings.setContentDescription(activity.getString(R.string.native_settings_title));
+                settings.setVisibility(View.VISIBLE);
+                settings.setOnClickListener(button -> showSettings());
+            }
         });
     }
 
     private void showSettings() {
         String[] items = {
-            activity.getString(R.string.native_playback_info),
+            activity.getString(R.string.native_playback_stream_info),
             activity.getString(R.string.native_decoder_button),
             activity.getString(R.string.native_playback_audio),
             activity.getString(R.string.native_playback_subtitles),
@@ -158,7 +158,7 @@ final class NativePlayerControls {
         show(new AlertDialog.Builder(activity).setTitle(R.string.native_settings_title)
             .setItems(items, (choice, index) -> {
                 switch (index) {
-                    case 0: showInfo(); break;
+                    case 0: showStreamInfo(); break;
                     case 1: showDecoderMode(); break;
                     case 2: showTracks(C.TRACK_TYPE_AUDIO, R.string.native_playback_audio, playerView); break;
                     case 3: showTracks(C.TRACK_TYPE_TEXT, R.string.native_playback_subtitles, playerView); break;
@@ -189,7 +189,7 @@ final class NativePlayerControls {
             }).setNegativeButton(android.R.string.cancel, null).create(), playerView);
     }
 
-    private void showInfo() {
+    private void showStreamInfo() {
         Player player = playerView.getPlayer();
         if (player == null) return;
         String state;
@@ -210,7 +210,7 @@ final class NativePlayerControls {
         String modeLabel = activity.getString("hardware".equals(mode) ? R.string.native_decoder_hardware
             : ("software".equals(mode) ? R.string.native_decoder_software : R.string.native_decoder_auto));
         message += "\n\n" + activity.getString(R.string.native_info_decoder_mode) + ": " + modeLabel;
-        show(new AlertDialog.Builder(activity).setTitle(R.string.native_playback_info)
+        show(new AlertDialog.Builder(activity).setTitle(R.string.native_playback_stream_info)
             .setMessage(message)
             .setPositiveButton(android.R.string.ok, null).create(), playerView);
     }
