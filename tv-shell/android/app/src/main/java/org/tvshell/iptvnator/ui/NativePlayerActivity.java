@@ -315,6 +315,7 @@ public final class NativePlayerActivity extends Activity {
                 return getAvailableCommands().contains(command);
             }
         } : player);
+        controls.attachSettingsButton();
         prepareStream(stream);
     }
 
