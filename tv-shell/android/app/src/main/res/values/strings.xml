@@ -142,7 +142,6 @@
     <string name="native_playback_quality">Quality</string>
     <string name="native_playback_picture">Picture</string>
     <string name="native_playback_stream_info">Stream information</string>
-    <string name="native_playback_info">Info</string>
     <string name="native_info_unavailable">Not available</string>
     <string name="native_info_decoder_mode">Decoder mode</string>
     <string name="native_info_change_decoder">Change decoder</string>
