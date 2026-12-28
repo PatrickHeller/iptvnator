@@ -55,8 +55,6 @@ final class NativePlayerControls {
             return insets;
         });
         activity.findViewById(R.id.native_back).setOnClickListener(button -> activity.finish());
-        View settings = playerView.findViewById(androidx.media3.ui.R.id.exo_settings);
-        if (settings != null) settings.setOnClickListener(button -> showSettings());
         playerView.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener)
             visibility -> bar.setVisibility(failed ? View.VISIBLE : visibility));
         updateTracks(Tracks.EMPTY);
@@ -138,6 +136,13 @@ final class NativePlayerControls {
             if (format.sampleRate > 0) value.append("\n").append(activity.getString(R.string.native_info_sample_rate, format.sampleRate));
         }
         return value.length() == 0 ? activity.getString(R.string.native_info_unavailable) : value.toString();
+    }
+
+    void attachSettingsButton() {
+        playerView.post(() -> {
+            View settings = playerView.findViewById(androidx.media3.ui.R.id.exo_settings);
+            if (settings != null) settings.setOnClickListener(button -> showSettings());
+        });
     }
 
     private void showSettings() {
