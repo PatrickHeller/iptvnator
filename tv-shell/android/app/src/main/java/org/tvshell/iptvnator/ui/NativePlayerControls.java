@@ -99,13 +99,13 @@ final class NativePlayerControls {
         Player player = playerView.getPlayer();
         if (player == null) return;
         if (supportedTracks(player.getCurrentTracks(), C.TRACK_TYPE_VIDEO) > 1) {
-            showTracks(C.TRACK_TYPE_VIDEO, R.string.native_playback_quality, quality);
+            showTracks(C.TRACK_TYPE_VIDEO, R.string.native_playback_quality, playerView);
             return;
         }
         show(new AlertDialog.Builder(activity).setTitle(R.string.native_playback_quality)
             .setSingleChoiceItems(new String[] { activity.getString(R.string.native_playback_original) }, 0,
                 (dialog, index) -> dialog.dismiss())
-            .setNegativeButton(android.R.string.cancel, null).create(), quality);
+            .setNegativeButton(android.R.string.cancel, null).create(), playerView);
     }
 
 
@@ -181,7 +181,7 @@ final class NativePlayerControls {
                 String mode = index == 1 ? "hardware" : (index == 2 ? "software" : "auto");
                 choice.dismiss();
                 nativeActivity.setDecoderMode(mode);
-            }).setNegativeButton(android.R.string.cancel, null).create(), decoder);
+            }).setNegativeButton(android.R.string.cancel, null).create(), playerView);
     }
 
     private void showInfo() {
@@ -207,7 +207,7 @@ final class NativePlayerControls {
         message += "\n\n" + activity.getString(R.string.native_info_decoder_mode) + ": " + modeLabel;
         show(new AlertDialog.Builder(activity).setTitle(R.string.native_playback_info)
             .setMessage(message)
-            .setPositiveButton(android.R.string.ok, null).create(), info);
+            .setPositiveButton(android.R.string.ok, null).create(), playerView);
     }
 
     private void showPicture() {
@@ -216,7 +216,7 @@ final class NativePlayerControls {
                 playerView.setPictureMode(mode);
                 updatePicture();
                 dialog.dismiss();
-            }).setNegativeButton(android.R.string.cancel, null).create(), picture);
+            }).setNegativeButton(android.R.string.cancel, null).create(), playerView);
     }
 
     private void updatePicture() {
