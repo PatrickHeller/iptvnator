@@ -46,8 +46,8 @@ final class NativePlayerControls {
         subtitles = activity.findViewById(R.id.native_subtitles);
         quality = activity.findViewById(R.id.native_quality);
         picture = activity.findViewById(R.id.native_picture);
-        info = activity.findViewById(R.id.native_info);
-        decoder = activity.findViewById(R.id.native_decoder);
+        info = null;
+        decoder = null;
         int padding = Math.round(8 * activity.getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(bar, (view, insets) -> {
             Insets cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
@@ -59,8 +59,8 @@ final class NativePlayerControls {
         subtitles.setOnClickListener(button -> showTracks(C.TRACK_TYPE_TEXT, R.string.native_playback_subtitles, subtitles));
         quality.setOnClickListener(button -> showQuality());
         picture.setOnClickListener(button -> showPicture());
-        info.setOnClickListener(button -> showInfo());
-        decoder.setOnClickListener(button -> showDecoderMode());
+        View settings = playerView.findViewById(androidx.media3.ui.R.id.exo_settings);
+        if (settings != null) settings.setOnClickListener(button -> showSettings());
         playerView.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener)
             visibility -> bar.setVisibility(failed ? View.VISIBLE : visibility));
         updateTracks(Tracks.EMPTY);
@@ -140,6 +140,33 @@ final class NativePlayerControls {
             if (format.sampleRate > 0) value.append("\n").append(activity.getString(R.string.native_info_sample_rate, format.sampleRate));
         }
         return value.length() == 0 ? activity.getString(R.string.native_info_unavailable) : value.toString();
+    }
+
+    private void showSettings() {
+        String[] items = {
+            activity.getString(R.string.native_playback_info),
+            activity.getString(R.string.native_decoder_button),
+            activity.getString(R.string.native_playback_audio),
+            activity.getString(R.string.native_playback_subtitles),
+            activity.getString(R.string.native_playback_quality),
+            activity.getString(R.string.native_playback_picture),
+            activity.getString(R.string.native_open_external)
+        };
+        show(new AlertDialog.Builder(activity).setTitle(R.string.native_settings_title)
+            .setItems(items, (choice, index) -> {
+                switch (index) {
+                    case 0: showInfo(); break;
+                    case 1: showDecoderMode(); break;
+                    case 2: showTracks(C.TRACK_TYPE_AUDIO, R.string.native_playback_audio, playerView); break;
+                    case 3: showTracks(C.TRACK_TYPE_TEXT, R.string.native_playback_subtitles, playerView); break;
+                    case 4: showQuality(); break;
+                    case 5: showPicture(); break;
+                    case 6:
+                        android.content.Intent intent = activity.getIntent();
+                        ExternalPlayer.choose(activity, intent.getStringExtra("url"), intent.getStringExtra("title"));
+                        break;
+                }
+            }).create(), playerView);
     }
 
     private void showDecoderMode() {
@@ -243,7 +270,7 @@ final class NativePlayerControls {
         subtitles.setEnabled(false);
         quality.setEnabled(false);
         picture.setEnabled(false);
-        info.setEnabled(true);
+
         activity.findViewById(R.id.native_mute).setEnabled(false);
     }
 }
