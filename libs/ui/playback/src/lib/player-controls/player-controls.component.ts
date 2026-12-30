@@ -190,6 +190,11 @@ export class PlayerControlsComponent implements OnDestroy {
         state: this.state,
         capabilities: this.capabilities,
         showControls: this.showControls,
+        extraActionAvailable: computed(
+            () =>
+                this.capabilities().streamStats ||
+                !!this.androidPlayback?.visible()
+        ),
         menus: this.menus,
         reveal: (options) => this.reveal(options),
     });
@@ -294,7 +299,7 @@ export class PlayerControlsComponent implements OnDestroy {
             // Every close path (toggle, Escape, capability loss, teardown)
             // runs through the signal, so the sampler can never outlive the
             // panel it feeds.
-            if (!this.menus.statsOpen()) {
+            if (!this.settings.isOpen() || !this.capabilities().streamStats) {
                 return;
             }
             untracked(() => this.streamStats.start());
