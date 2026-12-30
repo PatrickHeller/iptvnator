@@ -104,8 +104,14 @@
                             <button
                                 type="button"
                                 class="player-settings__option"
-                                [appSettingsRadio]="android.decoderMode?.() === 'auto' || !android.decoderMode"
-                                [class.player-settings__option--selected]="android.decoderMode?.() === 'auto' || !android.decoderMode"
+                                [appSettingsRadio]="
+                                    android.decoderMode?.() === 'auto' ||
+                                    !android.decoderMode
+                                "
+                                [class.player-settings__option--selected]="
+                                    android.decoderMode?.() === 'auto' ||
+                                    !android.decoderMode
+                                "
                                 (click)="android.setDecoderMode?.('auto')"
                             >
                                 <span>{{ 'PLAYBACK_DIAGNOSTICS.DECODER_AUTO' | translate }}</span>
@@ -116,8 +122,12 @@
                             <button
                                 type="button"
                                 class="player-settings__option"
-                                [appSettingsRadio]="android.decoderMode?.() === 'hardware'"
-                                [class.player-settings__option--selected]="android.decoderMode?.() === 'hardware'"
+                                [appSettingsRadio]="
+                                    android.decoderMode?.() === 'hardware'
+                                "
+                                [class.player-settings__option--selected]="
+                                    android.decoderMode?.() === 'hardware'
+                                "
                                 (click)="android.setDecoderMode?.('hardware')"
                             >
                                 <span>{{ 'PLAYBACK_DIAGNOSTICS.DECODER_HARDWARE' | translate }}</span>
@@ -128,8 +138,12 @@
                             <button
                                 type="button"
                                 class="player-settings__option"
-                                [appSettingsRadio]="android.decoderMode?.() === 'software'"
-                                [class.player-settings__option--selected]="android.decoderMode?.() === 'software'"
+                                [appSettingsRadio]="
+                                    android.decoderMode?.() === 'software'
+                                "
+                                [class.player-settings__option--selected]="
+                                    android.decoderMode?.() === 'software'
+                                "
                                 (click)="android.setDecoderMode?.('software')"
                             >
                                 <span>{{ 'PLAYBACK_DIAGNOSTICS.DECODER_SOFTWARE' | translate }}</span>
