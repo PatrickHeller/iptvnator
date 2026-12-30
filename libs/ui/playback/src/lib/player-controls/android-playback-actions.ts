@@ -6,7 +6,7 @@ import {
     type WritableSignal,
 } from '@angular/core';
 
-export type AndroidDecoderMode = "auto" | "hardware" | "software";
+export type AndroidDecoderMode = 'auto' | 'hardware' | 'software';
 
 export interface AndroidPlaybackActions {
     readonly visible: Signal<boolean>;
