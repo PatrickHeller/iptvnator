@@ -45,6 +45,134 @@
             "
         />
     } @else {
+        @if (capabilities().streamStats) {
+            <section
+                class="player-settings__group"
+                data-group="streamInfo"
+                data-test-id="player-settings-stream-info"
+            >
+                <h3 class="player-settings__heading">
+                    <span
+                        class="player-settings__dot player-settings__dot--neutral"
+                        aria-hidden="true"
+                    ></span>
+                    {{ 'EMBEDDED_MPV.PLAYER.STREAM_INFO' | translate }}
+                </h3>
+                @if (streamStats().hasRows()) {
+                    <dl class="player-controls__stats-list">
+                        @for (row of streamStats().rows(); track row.labelKey) {
+                            <div class="player-controls__stats-row">
+                                <dt>{{ row.labelKey | translate }}</dt>
+                                <dd>{{ row.value }}</dd>
+                            </div>
+                        }
+                    </dl>
+                } @else {
+                    <div class="player-controls__stats-empty">
+                        {{ 'EMBEDDED_MPV.PLAYER.STATS_UNAVAILABLE' | translate }}
+                    </div>
+                }
+            </section>
+        }
+
+        @if (androidPlayback(); as android) {
+            @if (android.visible()) {
+                <section
+                    class="player-settings__group"
+                    data-group="androidPlayback"
+                    data-test-id="player-settings-android-playback"
+                >
+                    <h3 class="player-settings__heading">
+                        <span
+                            class="player-settings__dot player-settings__dot--cyan"
+                            aria-hidden="true"
+                        ></span>
+                        {{ 'PLAYBACK_DIAGNOSTICS.ANDROID_PLAYER_MENU' | translate }}
+                    </h3>
+                    <div
+                        class="player-settings__subsection"
+                        data-test-id="player-settings-decoder"
+                    >
+                        <h4 class="player-settings__subheading">
+                            {{ 'PLAYBACK_DIAGNOSTICS.DECODER' | translate }}
+                        </h4>
+                        <div
+                            class="player-settings__options"
+                            appSettingsRadioGroup
+                            aria-label="Decoder"
+                        >
+                            <button
+                                type="button"
+                                class="player-settings__option"
+                                [appSettingsRadio]="android.decoderMode?.() === 'auto' || !android.decoderMode"
+                                [class.player-settings__option--selected]="android.decoderMode?.() === 'auto' || !android.decoderMode"
+                                (click)="android.setDecoderMode?.('auto')"
+                            >
+                                <span>{{ 'PLAYBACK_DIAGNOSTICS.DECODER_AUTO' | translate }}</span>
+                                @if (android.decoderMode?.() === 'auto' || !android.decoderMode) {
+                                    <mat-icon>check</mat-icon>
+                                }
+                            </button>
+                            <button
+                                type="button"
+                                class="player-settings__option"
+                                [appSettingsRadio]="android.decoderMode?.() === 'hardware'"
+                                [class.player-settings__option--selected]="android.decoderMode?.() === 'hardware'"
+                                (click)="android.setDecoderMode?.('hardware')"
+                            >
+                                <span>{{ 'PLAYBACK_DIAGNOSTICS.DECODER_HARDWARE' | translate }}</span>
+                                @if (android.decoderMode?.() === 'hardware') {
+                                    <mat-icon>check</mat-icon>
+                                }
+                            </button>
+                            <button
+                                type="button"
+                                class="player-settings__option"
+                                [appSettingsRadio]="android.decoderMode?.() === 'software'"
+                                [class.player-settings__option--selected]="android.decoderMode?.() === 'software'"
+                                (click)="android.setDecoderMode?.('software')"
+                            >
+                                <span>{{ 'PLAYBACK_DIAGNOSTICS.DECODER_SOFTWARE' | translate }}</span>
+                                @if (android.decoderMode?.() === 'software') {
+                                    <mat-icon>check</mat-icon>
+                                }
+                            </button>
+                        </div>
+                    </div>
+                    @if (android.builtInStatus() === 'disabled') {
+                        <button
+                            type="button"
+                            class="player-settings__option player-settings__option--action"
+                            [disabled]="android.pending()"
+                            (click)="android.openSettings()"
+                        >
+                            <span>{{ 'PLAYBACK_DIAGNOSTICS.ACTION_ENABLE_BUILT_IN_PLAYER' | translate }}</span>
+                            <mat-icon>settings</mat-icon>
+                        </button>
+                    } @else {
+                        <button
+                            type="button"
+                            class="player-settings__option player-settings__option--action"
+                            [disabled]="android.builtInStatus() !== 'ready' || android.pending()"
+                            (click)="android.openBuiltIn()"
+                        >
+                            <span>{{ 'PLAYBACK_DIAGNOSTICS.ACTION_OPEN_BUILT_IN_PLAYER' | translate }}</span>
+                            <mat-icon>smart_display</mat-icon>
+                        </button>
+                    }
+                    <button
+                        type="button"
+                        class="player-settings__option player-settings__option--action"
+                        [disabled]="android.externalStatus() !== 'ready' || android.pending()"
+                        (click)="android.openExternal()"
+                    >
+                        <span>{{ 'PLAYBACK_DIAGNOSTICS.ACTION_CHOOSE_PLAYER' | translate }}</span>
+                        <mat-icon>open_in_new</mat-icon>
+                    </button>
+                </section>
+            }
+        }
+
         @if (groups().videoFit) {
             <section
                 class="player-settings__group"
