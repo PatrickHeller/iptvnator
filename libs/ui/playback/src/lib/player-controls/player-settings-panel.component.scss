@@ -570,3 +570,39 @@
 .player-settings__back + .player-settings__title {
     flex: 1 1 auto;
 }
+
+
+.player-settings__stats-list {
+    display: grid;
+    gap: var(--app-space-1-5);
+    margin: 0;
+}
+
+.player-settings__stats-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--app-space-4);
+    align-items: baseline;
+}
+
+.player-settings__stats-row dt {
+    color: var(--pc-text-dim, #e7ecf3);
+    font-size: var(--app-text-xs);
+    white-space: nowrap;
+}
+
+.player-settings__stats-row dd {
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--app-text-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.player-settings__stats-empty {
+    padding: var(--app-space-0-5);
+    color: var(--pc-text-dim, #e7ecf3);
+    font-size: var(--app-text-sm);
+}
