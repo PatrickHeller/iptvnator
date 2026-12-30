@@ -46,6 +46,7 @@ import androidx.media3.session.SessionCommands;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 
+import org.tvshell.iptvnator.Prefs;
 import org.tvshell.iptvnator.R;
 
 import java.util.UUID;
@@ -109,6 +110,7 @@ public final class NativePlayerActivity extends Activity {
         checkpointId = requestId;
         String url = getIntent().getStringExtra("url");
         stream = url == null ? null : HttpUrl.parse(url);
+        decoderMode = new Prefs(this).nativeDecoderMode();
         if (stream == null) {
             finish();
             return;
@@ -380,6 +382,7 @@ public final class NativePlayerActivity extends Activity {
         if (mode == null || mode.equals(decoderMode) || player == null) return;
         snapshot();
         decoderMode = mode;
+        new Prefs(this).setNativeDecoderMode(mode);
         recreate();
     }
 
