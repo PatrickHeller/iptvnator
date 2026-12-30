@@ -15,6 +15,7 @@ public class Prefs {
     public static final String KEY_EXTERNAL_PLAYER = "externalPlayerPackage";
     public static final String KEY_SERVER_PORT = "serverPort";
     private static final String KEY_NATIVE_PLAYBACK = "native_playback";
+    private static final String KEY_NATIVE_DECODER_MODE = "native_decoder_mode";
     public static final String KEY_DEBUG = "webDebug";
 
     public static final int DEFAULT_LAYOUT_WIDTH = 1280;
@@ -85,6 +86,18 @@ public class Prefs {
 
     public void setNativePlayback(boolean enabled) {
         prefs.edit().putBoolean(KEY_NATIVE_PLAYBACK, enabled).apply();
+    }
+
+    /** Decoder preference for the built-in Media3 player. */
+    public String nativeDecoderMode() {
+        String mode = prefs.getString(KEY_NATIVE_DECODER_MODE, "auto");
+        return "hardware".equals(mode) || "software".equals(mode) ? mode : "auto";
+    }
+
+    public void setNativeDecoderMode(String mode) {
+        if ("auto".equals(mode) || "hardware".equals(mode) || "software".equals(mode)) {
+            prefs.edit().putString(KEY_NATIVE_DECODER_MODE, mode).apply();
+        }
     }
 
     /** Offer the external player when the browser player cannot play a stream. */
