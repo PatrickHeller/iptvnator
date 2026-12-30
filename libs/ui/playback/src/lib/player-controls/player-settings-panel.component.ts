@@ -15,6 +15,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslatePipe } from '@ngx-translate/core';
+import type { AndroidPlaybackActions } from './android-playback-actions';
+import type { ControlsStreamStats } from './controls-stream-stats';
 import type { ControlsMenuSelection } from './controls-menu-selection';
 import type { ControlsSettings } from './controls-settings';
 import type { ControlsSubtitleSettings } from './controls-subtitle-settings';
@@ -76,6 +78,8 @@ export class PlayerSettingsPanelComponent implements OnDestroy {
     readonly settings = input.required<ControlsSettings>();
     readonly selection = input.required<ControlsMenuSelection>();
     readonly subtitleSettings = input.required<ControlsSubtitleSettings>();
+    readonly streamStats = input.required<ControlsStreamStats>();
+    readonly androidPlayback = input<AndroidPlaybackActions | null>(null);
     readonly mode = input<PlayerSettingsPanelMode>('panel');
     readonly title = input('');
     readonly closeRequested = output<void>();
