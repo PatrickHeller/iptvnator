@@ -91,6 +91,9 @@ final class TvShellBridge {
             case "showKeyboard":
                 activity.showKeyboard();
                 break;
+            case "setNativeDecoderMode":
+                activity.setNativeDecoderMode(stringAt(args, 1));
+                break;
             case "openSettings":
                 if (args.size() == 1) activity.openSettings();
                 else if (args.size() == 2) activity.openSettingsSection(stringAt(args, 1));
