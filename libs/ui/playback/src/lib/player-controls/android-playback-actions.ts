@@ -6,6 +6,8 @@ import {
     type WritableSignal,
 } from '@angular/core';
 
+export type AndroidDecoderMode = "auto" | "hardware" | "software";
+
 export interface AndroidPlaybackActions {
     readonly visible: Signal<boolean>;
     readonly pending: Signal<boolean>;
@@ -13,6 +15,8 @@ export interface AndroidPlaybackActions {
     readonly externalStatus: Signal<
         'ready' | 'checking' | 'missing' | 'unsupported'
     >;
+    readonly decoderMode?: Signal<AndroidDecoderMode>;
+    setDecoderMode?(mode: AndroidDecoderMode): void;
     readonly controlsVisible: WritableSignal<boolean>;
     readonly menuOpen: WritableSignal<boolean>;
     readonly engaged: WritableSignal<boolean>;
