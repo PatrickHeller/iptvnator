@@ -1,14 +1,23 @@
 import { DOCUMENT, computed, inject, signal, type Signal } from '@angular/core';
 import type { ResolvedPortalPlayback } from '@iptvnator/shared/interfaces';
-import type { AndroidDecoderMode, AndroidPlaybackActions } from '../player-controls/android-playback-actions';
+import type {
+    AndroidDecoderMode,
+    AndroidPlaybackActions,
+} from '../player-controls/android-playback-actions';
 import type { AndroidTvPlayback } from './android-tv-playback';
 import type { AndroidTvExternalPlayback } from './android-tv-external-playback';
 
 /** One session-local menu shared by TV, touch and legacy web controls. */
 export class AndroidPlayerMenuActions implements AndroidPlaybackActions {
     private readonly window = inject(DOCUMENT).defaultView as
-        (Window & { TvShell?: { postMessage(message: string): void }; iptvnatorAndroidDecoderMode?: string }) | null;
-    readonly decoderMode = signal<AndroidDecoderMode>(readDecoderMode(this.window?.iptvnatorAndroidDecoderMode));
+        | (Window & {
+              TvShell?: { postMessage(message: string): void };
+              iptvnatorAndroidDecoderMode?: string;
+          })
+        | null;
+    readonly decoderMode = signal<AndroidDecoderMode>(
+        readDecoderMode(this.window?.iptvnatorAndroidDecoderMode)
+    );
     readonly controlsVisible = signal(true);
     readonly menuOpen = signal(false);
     readonly engaged = signal(false);
