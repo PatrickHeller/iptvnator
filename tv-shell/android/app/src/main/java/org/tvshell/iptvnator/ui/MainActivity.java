@@ -966,6 +966,7 @@ public class MainActivity extends ComponentActivity {
     private void updateNativePlaybackAvailability() {
         if (!pageReady) return;
         js("window.iptvnatorAndroidPlaybackEnabled=" + prefs.nativePlayback()
+            + ";window.iptvnatorAndroidDecoderMode=" + JSONObject.quote(prefs.nativeDecoderMode())
             + ";window.iptvnatorAndroidScopedCheckpoints=true;window.dispatchEvent(new Event('iptvnator:android-playback-availability'))");
     }
 
