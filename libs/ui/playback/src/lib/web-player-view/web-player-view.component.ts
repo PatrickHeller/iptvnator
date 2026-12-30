@@ -1,5 +1,4 @@
 import { AndroidPlayerMenuActions } from './android-player-menu-actions';
-import { AndroidPlayerMenuComponent } from './android-player-menu.component';
 import { AndroidTvExternalPlayback } from './android-tv-external-playback';
 import { AndroidTvPlayback } from './android-tv-playback';
 import type { FreshLivePlaybackResolver } from './android-native-playback-request';
@@ -94,7 +93,6 @@ import { WebPlayerEmbeddedMpvMove } from './web-player-embedded-mpv-move';
         FullscreenChannelPanelComponent,
         HtmlVideoPlayerComponent,
         MatButtonModule,
-        AndroidPlayerMenuComponent,
         PlaybackDiagnosticPanelComponent,
         VjsPlayerComponent,
     ],
