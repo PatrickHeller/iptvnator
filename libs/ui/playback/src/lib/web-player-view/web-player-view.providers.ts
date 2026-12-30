@@ -32,7 +32,8 @@ export function provideWebPlayerView(
         },
         {
             provide: WEB_PLAYER_SHARED_CONTROLS,
-            useFactory: resolveWebPlayerSharedControls,
+            useFactory: () =>
+                resolveWebPlayerSharedControls(host().androidMenu.visible()),
         },
         PlaybackRecoverySession,
         {
