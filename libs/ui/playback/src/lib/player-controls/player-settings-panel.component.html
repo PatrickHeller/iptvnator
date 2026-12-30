@@ -59,16 +59,16 @@
                     {{ 'EMBEDDED_MPV.PLAYER.STREAM_INFO' | translate }}
                 </h3>
                 @if (streamStats().hasRows()) {
-                    <dl class="player-controls__stats-list">
+                    <dl class="player-settings__stats-list">
                         @for (row of streamStats().rows(); track row.labelKey) {
-                            <div class="player-controls__stats-row">
+                            <div class="player-settings__stats-row">
                                 <dt>{{ row.labelKey | translate }}</dt>
                                 <dd>{{ row.value }}</dd>
                             </div>
                         }
                     </dl>
                 } @else {
-                    <div class="player-controls__stats-empty">
+                    <div class="player-settings__stats-empty">
                         {{ 'EMBEDDED_MPV.PLAYER.STATS_UNAVAILABLE' | translate }}
                     </div>
                 }
