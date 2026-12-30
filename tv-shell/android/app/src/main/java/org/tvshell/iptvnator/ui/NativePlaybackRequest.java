@@ -10,6 +10,7 @@ import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 
+import org.tvshell.iptvnator.Prefs;
 import org.tvshell.iptvnator.backend.Json;
 
 import java.io.IOException;
@@ -80,6 +81,7 @@ final class NativePlaybackRequest {
             .putExtra("position", positionMs(request.get("startTime")))
             .putExtra("volume", volume(request.get("volume"), 1f))
             .putExtra("audibleVolume", volume(request.get("audibleVolume"), 0.5f))
+            .putExtra("decoderMode", new Prefs(context).nativeDecoderMode())
             .putExtra("headers", headers);
     }
 
