@@ -265,7 +265,11 @@
     />
 }
 
-@if (!visiblePlaybackDiagnostic() && androidMenu.visible()) {
+@if (
+    !visiblePlaybackDiagnostic() &&
+    androidMenu.visible() &&
+    (androidLinkStatus || androidPlayback.suspended())
+) {
     <div
         class="web-player-android-actions"
         [class.web-player-android-actions--hidden]="
@@ -296,6 +300,5 @@
                 }}
             </button>
         }
-        <app-android-player-menu />
     </div>
 }
