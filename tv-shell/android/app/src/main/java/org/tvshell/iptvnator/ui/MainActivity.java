@@ -1130,6 +1130,10 @@ public class MainActivity extends ComponentActivity {
         imm.showSoftInput(inputView, InputMethodManager.SHOW_IMPLICIT);
     }
 
+    void setNativeDecoderMode(String mode) {
+        prefs.setNativeDecoderMode(mode);
+    }
+
     void openSettings() {
         startActivity(new Intent(this, SettingsActivity.class));
     }
